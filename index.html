@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bookmark Vault Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Bookmark Vault Pro</h1>
+      <p>Smart, private bookmark manager</p>
+
+      <div class="stats">
+        <div class="stat-badge" id="totalBookmarks">📚 0 Bookmarks</div>
+      </div>
+
+      <div class="top-controls">
+        <button id="themeBtn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        <button id="viewBtn" onclick="toggleView()">🗂️ View</button>
+        <button onclick="exportBookmarks()">⬇️ Export</button>
+        <label class="import-btn">
+          ⬆️ Import
+          <input type="file" onchange="importBookmarks(event)" hidden />
+        </label>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>Add Bookmark</h2>
+      <input type="url" id="url" placeholder="https://example.com" />
+      <input type="text" id="title" placeholder="Title (optional)" />
+      <textarea id="description" placeholder="Description"></textarea>
+
+      <div class="tags-input" id="tagsContainer">
+        <input type="text" id="tagInput" placeholder="Add tags & press Enter" />
+      </div>
+
+      <button class="btn" onclick="addBookmark()">Add</button>
+    </div>
+
+    <div class="card">
+      <input type="text" id="search" placeholder="Search bookmarks..." />
+      <select id="tagFilter"></select>
+
+      <div class="sort-controls">
+        <button class="sort-btn active" onclick="setSortOrder('newest')">Newest</button>
+        <button class="sort-btn" onclick="setSortOrder('oldest')">Oldest</button>
+        <button class="sort-btn" onclick="setSortOrder('title')">A–Z</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="bookmarkList" class="list-view"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
